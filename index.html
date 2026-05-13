@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Implementation Training — Canon India</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #111010;
+    --surface: #1a1918;
+    --border: #2e2c2a;
+    --text: #e8e4df;
+    --muted: #7a756f;
+    --gold: #F5A623;
+    --red: #e05252;
+    --green: #52b788;
+    --blue: #5b9bd5;
+
+    --px: clamp(20px, 6vw, 120px);
+    --py: clamp(28px, 4vw, 56px);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(13px, 1.4vw, 15px);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { width: 100%; }
+
+  /* ── TOP BANNER ── */
+  .top-banner {
+    background: var(--gold);
+    color: #111;
+    font-size: clamp(10px, 1.3vw, 12px);
+    font-weight: 600;
+    padding: 10px var(--px);
+    text-align: center;
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    padding: var(--py) var(--px) clamp(24px, 3vw, 36px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .meta-tag {
+    font-size: clamp(10px, 1.1vw, 11px);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 4px;
+  }
+
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 8vw, 80px);
+    line-height: 0.95;
+    color: var(--text);
+    letter-spacing: 0.01em;
+  }
+
+  .header h1 span { color: var(--gold); }
+
+  .header-sub {
+    font-size: clamp(13px, 1.6vw, 16px);
+    color: var(--muted);
+    margin-top: 14px;
+    max-width: 680px;
+    line-height: 1.65;
+  }
+
+  .header-specs {
+    display: flex;
+    gap: clamp(20px, 4vw, 40px);
+    margin-top: clamp(20px, 3vw, 32px);
+    flex-wrap: wrap;
+  }
+
+  .spec { display: flex; flex-direction: column; gap: 3px; }
+
+  .spec-label {
+    font-size: clamp(10px, 1.1vw, 11px);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  .spec-val {
+    font-size: clamp(13px, 1.5vw, 15px);
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ── OVERVIEW SECTION ── */
+  .overview {
+    padding: var(--py) var(--px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-kicker {
+    font-size: clamp(10px, 1.1vw, 11px);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(26px, 3.5vw, 38px);
+    line-height: 1;
+    color: var(--text);
+    letter-spacing: 0.02em;
+    margin-bottom: clamp(16px, 2vw, 24px);
+  }
+
+  .overview-body {
+    font-size: clamp(13px, 1.5vw, 14.5px);
+    color: var(--muted);
+    max-width: 780px;
+    line-height: 1.75;
+    margin-bottom: clamp(16px, 2vw, 24px);
+  }
+
+  .overview-body + .overview-body { margin-top: -8px; }
+
+  .key-shift {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--gold);
+    border-radius: 8px;
+    padding: clamp(16px, 2vw, 22px) clamp(16px, 2.2vw, 24px);
+    margin-top: clamp(16px, 2vw, 24px);
+    max-width: 780px;
+  }
+
+  .key-shift-label {
+    font-size: clamp(10px, 1.1vw, 11px);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .key-shift-text {
+    font-size: clamp(13px, 1.5vw, 14.5px);
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  .key-shift-text strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ── MODULE / PILLAR ── */
+  .pillar {
+    padding: var(--py) var(--px) 0;
+  }
+
+  .pillar-last { padding-bottom: var(--py); }
+
+  .pillar-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: clamp(18px, 2.5vw, 28px);
+    padding-bottom: clamp(16px, 2vw, 24px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pillar-num-badge {
+    background: var(--gold);
+    color: #111;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(11px, 1.2vw, 13px);
+    padding: 3px 9px;
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 4px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .pillar-kicker {
+    font-size: clamp(10px, 1.1vw, 11px);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .pillar-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1;
+    color: var(--text);
+    letter-spacing: 0.02em;
+  }
+
+  .pillar-desc {
+    font-size: clamp(12.5px, 1.4vw, 14px);
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.65;
+  }
+
+  /* ── MODULE CARDS ── */
+  .module-block {
+    margin-bottom: clamp(14px, 1.8vw, 20px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: clamp(16px, 2vw, 22px) clamp(16px, 2.2vw, 24px);
+  }
+
+  .module-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .module-name {
+    font-size: clamp(13.5px, 1.6vw, 15px);
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .module-tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: clamp(10px, 1.1vw, 11px);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .tag-hands    { background: rgba(82,183,136,0.15);  color: #52b788; }
+  .tag-live     { background: rgba(245,166,35,0.15);  color: #F5A623; }
+  .tag-tools    { background: rgba(91,155,213,0.15);  color: #5b9bd5; }
+  .tag-framework{ background: rgba(224,82,82,0.15);   color: #e05252; }
+
+  .module-outcome {
+    font-size: clamp(11px, 1.2vw, 12px);
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: rgba(245,166,35,0.06);
+    border-radius: 4px;
+    border: 1px solid rgba(245,166,35,0.12);
+    line-height: 1.5;
+  }
+
+  .module-outcome span {
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: clamp(9px, 1vw, 10px);
+    margin-right: 6px;
+    opacity: 0.7;
+  }
+
+  .module-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(5px, 0.8vw, 8px);
+  }
+
+  .module-bullets li {
+    font-size: clamp(12.5px, 1.4vw, 13.5px);
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .module-bullets li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--border);
+    font-size: 12px;
+    top: 1px;
+  }
+
+  /* ── PILLAR DIVIDER ── */
+  .pillar-divider {
+    height: 1px;
+    background: var(--border);
+    margin: clamp(24px, 3vw, 40px) var(--px) 0;
+  }
+
+  /* ── OUTCOMES ── */
+  .outcomes {
+    padding: var(--py) var(--px);
+    border-top: 1px solid var(--border);
+  }
+
+  .outcomes-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(22px, 3vw, 30px);
+    color: var(--text);
+    letter-spacing: 0.04em;
+    margin-bottom: clamp(12px, 1.8vw, 18px);
+  }
+
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(8px, 1.2vw, 12px);
+  }
+
+  .outcome-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: clamp(12px, 1.6vw, 16px);
+    font-size: clamp(12px, 1.3vw, 13px);
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  .outcome-item strong {
+    display: block;
+    font-size: clamp(12.5px, 1.4vw, 13.5px);
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  /* ── COMMERCIALS ── */
+  .commercials {
+    padding: 0 var(--px) var(--py);
+    border-top: 1px solid var(--border);
+    margin-top: clamp(24px, 3vw, 40px);
+  }
+
+  .comm-header { padding-top: clamp(24px, 3vw, 40px); }
+
+  .comm-header-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .comm-header-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(22px, 3vw, 28px);
+    letter-spacing: 0.04em;
+    color: var(--text);
+  }
+
+  .commercials-inner {
+    background: var(--surface);
+    border: 1px solid rgba(245,166,35,0.3);
+    border-radius: 10px;
+    padding: clamp(20px, 2.5vw, 32px);
+    margin-top: clamp(18px, 2vw, 28px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: clamp(16px, 3vw, 32px);
+    flex-wrap: wrap;
+  }
+
+  .comm-price {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .comm-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+  }
+
+  .comm-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 56px);
+    line-height: 1;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+
+  .comm-note {
+    font-size: clamp(11px, 1.3vw, 12.5px);
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .comm-includes { flex: 1; min-width: 200px; }
+
+  .comm-includes-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .comm-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(5px, 0.8vw, 8px);
+  }
+
+  .comm-list li {
+    font-size: clamp(12px, 1.3vw, 13px);
+    color: var(--muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.5;
+  }
+
+  .comm-list li::before {
+    content: '✓';
+    color: var(--gold);
+    font-size: 12px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: clamp(14px, 2vw, 20px) var(--px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  footer p {
+    font-size: clamp(11px, 1.2vw, 12px);
+    color: var(--muted);
+  }
+
+  .footer-brand { font-weight: 600; color: var(--gold); }
+
+  /* ── DESKTOP: 901px+ ── */
+  @media (min-width: 901px) {
+    .outcomes-grid { grid-template-columns: repeat(3, 1fr); }
+    .header h1 { font-size: clamp(72px, 7vw, 100px); }
+    .pillar-title { font-size: clamp(40px, 4.5vw, 56px); }
+    .header-sub { font-size: 16px; }
+    .comm-amount { font-size: clamp(52px, 5vw, 64px); }
+  }
+
+  /* ── TABLET: 601px – 900px ── */
+  @media (min-width: 601px) and (max-width: 900px) {
+    .outcomes-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ── MOBILE: ≤600px ── */
+  @media (max-width: 600px) {
+    .top-banner { line-height: 1.55; }
+    .outcomes-grid { grid-template-columns: 1fr; }
+    .commercials-inner { flex-direction: column; }
+    .comm-includes { min-width: unset; width: 100%; }
+    footer { flex-direction: column; align-items: flex-start; }
+    .module-top { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- TOP BANNER -->
+  <div class="top-banner">
+    Confidential &nbsp;·&nbsp; Prepared exclusively for Canon India &nbsp;·&nbsp; Digital Scholar
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-meta">
+      <span class="meta-tag">Canon India</span>
+      <span class="meta-tag">AI Implementation Training</span>
+      <span class="meta-tag">Digital Scholar</span>
+    </div>
+    <h1>AI Implementation<br><span>Training</span></h1>
+    <p class="header-sub">A focused AI training programme built for Canon India's senior leadership team — giving every leader a working understanding of AI and a configured personal workflow before they leave the room.</p>
+    <div class="header-specs">
+      <div class="spec">
+        <span class="spec-label">Duration</span>
+        <span class="spec-val">4 Hours</span>
+      </div>
+      <div class="spec">
+        <span class="spec-label">Format</span>
+        <span class="spec-val">Offline · In-Person</span>
+      </div>
+      <div class="spec">
+        <span class="spec-label">Modules</span>
+        <span class="spec-val">4 Modules</span>
+      </div>
+      <div class="spec">
+        <span class="spec-label">Audience</span>
+        <span class="spec-val">30 Senior Leaders · Cross-Functional</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRAMME OVERVIEW -->
+  <div class="overview">
+    <p class="section-kicker">Section 01 · Programme Overview</p>
+    <h2 class="section-title">Why This Training Exists</h2>
+    <p class="overview-body">Canon India's senior leadership team comes from varied functions — Sales, Marketing, HR, Finance, Operations, and more. What they share is the same challenge: high volumes of structured, recurring work that consumes time without requiring judgment. That is exactly where AI creates the most immediate and measurable impact.</p>
+    <p class="overview-body">This training gives every leader a working understanding of AI, how to use it correctly, and how to apply it to their specific function starting the week after the session ends.</p>
+    <div class="key-shift">
+      <p class="key-shift-label">The Single Most Important Shift</p>
+      <p class="key-shift-text"><strong>Stop using AI as a search engine. Start using it as an executor.</strong> The difference is not in the tool. It is in how you give instructions. That is exactly what this programme teaches.</p>
+    </div>
+  </div>
+
+  <!-- MODULE 1 -->
+  <div class="pillar">
+    <div class="pillar-header">
+      <div class="pillar-num-badge">MODULE 01</div>
+      <div class="pillar-heading">
+        <p class="pillar-kicker">Foundation · Mindset</p>
+        <h2 class="pillar-title">AI Literacy for Leaders</h2>
+        <p class="pillar-desc">Build a shared, accurate understanding of AI across the leadership team and establish the mindset shift from tool user to strategic delegator.</p>
+      </div>
+    </div>
+
+    <div class="module-block">
+      <div class="module-top">
+        <span class="module-name">Building the Right Mental Model</span>
+        <div class="module-tags"><span class="tag tag-hands">Foundational</span></div>
+      </div>
+      <ul class="module-bullets">
+        <li>How large language models actually work — stripped of hype and technical jargon so the room starts from the same baseline</li>
+        <li>Three distinct categories leaders confuse: what separates rule-based Automation, Generative AI, and fully Agentic AI</li>
+        <li>What the highest-performing leaders actually use AI for — it is not content generation, it is compressing the time between decision and output</li>
+        <li>Where AI breaks down and why: the specific situations where human judgment stays non-negotiable, including data privacy and organisational risk</li>
+      </ul>
+      <div class="module-outcome"><span>Outcome</span>Every leader walks away with a grounded, accurate picture of AI — one that replaces the noise with a framework they can actually make decisions from.</div>
+    </div>
+  </div>
+
+  <div class="pillar-divider"></div>
+
+  <!-- MODULE 2 -->
+  <div class="pillar">
+    <div class="pillar-header">
+      <div class="pillar-num-badge">MODULE 02</div>
+      <div class="pillar-heading">
+        <p class="pillar-kicker">Frameworks · Output Quality</p>
+        <h2 class="pillar-title">Prompt Engineering</h2>
+        <p class="pillar-desc">Teach leaders how to write prompts that produce complete, usable, leadership-grade outputs — not just information, but work they can act on.</p>
+      </div>
+    </div>
+
+    <div class="module-block">
+      <div class="module-top">
+        <span class="module-name">The CRAFT Framework</span>
+        <div class="module-tags">
+          <span class="tag tag-framework">Proprietary</span>
+          <span class="tag tag-live">Live Demo</span>
+        </div>
+      </div>
+      <ul class="module-bullets">
+        <li>The single reason most AI outputs disappoint: the instruction was incomplete before it was sent</li>
+        <li>The CRAFT Framework: Curate, Refine, Audience, Feedback, Track — applied step by step with live examples</li>
+        <li>How to give AI the background it needs to produce output at your standard — not a generic answer, but something that sounds like it came from your team</li>
+        <li>Applying CRAFT to the work Canon's leaders already do: internal communications, meeting briefs, function reviews, and strategic summaries</li>
+        <li>Hands-on practice — each participant brings a real task, runs it through CRAFT live, and walks out with a tested prompt they can use tomorrow</li>
+      </ul>
+      <div class="module-outcome"><span>Outcome</span>Every leader leaves with a personal set of working prompts — tested, role-specific, and ready to deploy the next morning without re-learning anything.</div>
+    </div>
+  </div>
+
+  <div class="pillar-divider"></div>
+
+  <!-- MODULE 3 -->
+  <div class="pillar">
+    <div class="pillar-header">
+      <div class="pillar-num-badge">MODULE 03</div>
+      <div class="pillar-heading">
+        <p class="pillar-kicker">Tools · Applications · Use Cases</p>
+        <h2 class="pillar-title">GenAI for Senior Leaders</h2>
+        <p class="pillar-desc">Give every leader a clear, honest picture of what GenAI can and cannot do, with live demonstrations across the tasks they actually own.</p>
+      </div>
+    </div>
+
+    <div class="module-block">
+      <div class="module-top">
+        <span class="module-name">Where AI Creates Real Business Value</span>
+        <div class="module-tags">
+          <span class="tag tag-tools">Tools</span>
+          <span class="tag tag-live">Live Demo</span>
+        </div>
+      </div>
+      <ul class="module-bullets">
+        <li>An honest map of what GenAI handles well — synthesis, drafting, scenario generation, summarisation — and where it consistently falls short: live data, legal precision, numerical accuracy</li>
+        <li>Live examples from functions inside organisations similar to Canon's — what Sales leaders are delegating to AI, how HR is using it for documentation, what Finance and Operations teams are getting back in hours per week</li>
+        <li>How to use AI for deep document research, fast verified search, building presentation-ready material quickly, and handling complex thinking tasks that used to require hours of prep</li>
+        <li>Establishing a Canon-wide standard for what goes into AI and what stays internal — a practical data hygiene commitment the room agrees on together</li>
+      </ul>
+      <div class="module-outcome"><span>Outcome</span>Each leader identifies at least one high-value AI application specific to their function, and the group agrees on a shared standard for responsible use inside Canon.</div>
+    </div>
+  </div>
+
+  <div class="pillar-divider"></div>
+
+  <!-- MODULE 4 -->
+  <div class="pillar pillar-last">
+    <div class="pillar-header">
+      <div class="pillar-num-badge">MODULE 04</div>
+      <div class="pillar-heading">
+        <p class="pillar-kicker">Delegation · Memory · Systems</p>
+        <h2 class="pillar-title">Claude Masterclass</h2>
+        <p class="pillar-desc">Move every leader from casual AI awareness to active, configured Claude use — each participant sets up Claude, builds their memory system, and leaves with a working personal workflow.</p>
+      </div>
+    </div>
+
+    <div class="module-block">
+      <div class="module-top">
+        <span class="module-name">Understanding Claude</span>
+        <div class="module-tags"><span class="tag tag-live">Live Demo</span></div>
+      </div>
+      <ul class="module-bullets">
+        <li>What makes Claude structurally different from other AI tools — persistent memory, project-level context, stronger data privacy posture, and a reasoning style better suited to complex leadership work</li>
+        <li>Choosing the right model for the right task: Haiku handles fast, routine outputs; Sonnet covers the vast majority of daily leadership work; Opus is reserved for high-stakes analysis with large volumes of data</li>
+        <li>Writing global instructions once — how to configure Claude with your role, your communication style, and your preferences so every output it produces is already aligned to how you work</li>
+      </ul>
+    </div>
+
+    <div class="module-block">
+      <div class="module-top">
+        <span class="module-name">Live Configuration Session</span>
+        <div class="module-tags">
+          <span class="tag tag-hands">Hands-On</span>
+          <span class="tag tag-framework">Proprietary</span>
+        </div>
+      </div>
+      <ul class="module-bullets">
+        <li>Setting up Claude Projects — building a dedicated workspace for a department, a live initiative, or any workstream that involves recurring decisions and documents</li>
+        <li>Each participant configures their own global instructions and creates one project before the session ends — not as a demonstration, but as their actual working setup going forward</li>
+        <li>One real task delegated to Claude live in the room — so every leader leaves having already experienced what it feels like to hand work off and get a finished output back</li>
+      </ul>
+      <div class="module-outcome"><span>Outcome</span>Every leader leaves the room with Claude set up for their specific role, one active project configured, and proof — from their own experience — that delegation to AI works.</div>
+    </div>
+  </div>
+
+  <!-- OUTCOMES -->
+  <div class="outcomes">
+    <h2 class="outcomes-title">What Leaders Walk Away With</h2>
+    <div class="outcomes-grid">
+      <div class="outcome-item">
+        <strong>A Clear AI Mental Model</strong>
+        Jargon-free understanding of how AI works and how it fits into their leadership role.
+      </div>
+      <div class="outcome-item">
+        <strong>Tested Prompts for Their Role</strong>
+        Working prompts built for their actual tasks — reports, briefs, communications — ready from Day 1.
+      </div>
+      <div class="outcome-item">
+        <strong>Faster Decision-Making</strong>
+        The ability to go from raw information to a structured, actionable output in a fraction of the usual time.
+      </div>
+      <div class="outcome-item">
+        <strong>Claude Configured and Running</strong>
+        Global instructions set, one project built, one real task delegated and completed inside Claude.
+      </div>
+      <div class="outcome-item">
+        <strong>A Shared Data Hygiene Standard</strong>
+        A firm-level standard for responsible AI use that every leader commits to.
+      </div>
+      <div class="outcome-item">
+        <strong>Confidence to Lead AI Adoption</strong>
+        The clarity and vocabulary to drive AI adoption across their teams from the following week.
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMERCIALS -->
+  <div class="commercials">
+    <div class="comm-header">
+      <p class="comm-header-label">Section 03 · Engagement Details</p>
+      <p class="comm-header-title">Programme Snapshot</p>
+    </div>
+    <div class="commercials-inner">
+      <div class="comm-price">
+        <span class="comm-label">Engagement</span>
+        <span class="comm-amount" style="font-size: clamp(28px, 4vw, 40px); color: var(--text);">Canon India</span>
+        <span class="comm-note" style="margin-top: 6px;">4 Hours &nbsp;·&nbsp; Single Day</span>
+        <span class="comm-note">Offline · In-Person</span>
+        <span class="comm-note">30 Senior Leaders, Cross-Functional</span>
+      </div>
+      <div class="comm-includes">
+        <p class="comm-includes-title">Delivery Style</p>
+        <ul class="comm-list">
+          <li>Lecture and live demonstration throughout</li>
+          <li>Hands-on build sessions — participants work in Claude live</li>
+          <li>Real-world prompt practice with each leader's actual tasks</li>
+          <li>Group discussion and function-specific use case mapping</li>
+          <li>Every participant leaves with a configured Claude setup</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Prepared by <span class="footer-brand">Digital Scholar</span> for Canon India · Confidential</p>
+    <p>bde@digitalscholar.in &nbsp;·&nbsp; +91 86104 25655</p>
+  </footer>
+
+</div>
+</body>
+</html>
